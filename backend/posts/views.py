@@ -13,7 +13,7 @@ from rest_framework import generics
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 
 from follows.models import Follow
-from interactions.models import Like
+from interactions.models import Like, SavedPost
 
 from .models import Post
 from .pagination import PostPagination
@@ -35,11 +35,18 @@ def get_annotated_posts(user):
                     post=OuterRef("pk"),
                     user=user,
                 )
-            )
+            ),
+            is_saved=Exists(
+                SavedPost.objects.filter(
+                    post=OuterRef("pk"),
+                    user=user,
+                )
+            ),
         )
     else:
         queryset = queryset.annotate(
-            is_liked=Value(False, output_field=BooleanField())
+            is_liked=Value(False, output_field=BooleanField()),
+            is_saved=Value(False, output_field=BooleanField())
         )
 
     return queryset

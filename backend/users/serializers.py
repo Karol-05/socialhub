@@ -58,6 +58,13 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
+    avatar = serializers.SerializerMethodField()
+
+    def get_avatar(self, obj):
+        if not obj.avatar:
+            return None
+        return obj.avatar.url
+
     class Meta:
         model = User
         fields = (
@@ -110,8 +117,16 @@ class PasswordChangeSerializer(serializers.Serializer):
         return user
 
 class PublicUserProfileSerializer(serializers.ModelSerializer):
+    avatar = serializers.SerializerMethodField()
+
+    def get_avatar(self, obj):
+        if not obj.avatar:
+            return None
+        return obj.avatar.url
+
     followers_count = serializers.IntegerField(read_only=True)
     following_count = serializers.IntegerField(read_only=True)
+    is_following = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = User
@@ -124,5 +139,6 @@ class PublicUserProfileSerializer(serializers.ModelSerializer):
             "date_joined",
             "followers_count",
             "following_count",
+            "is_following",
         )
         read_only_fields = fields

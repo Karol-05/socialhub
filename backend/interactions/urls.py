@@ -4,9 +4,13 @@ from .views import (
     CommentDetailView,
     CommentListCreateView,
     LikeActionView,
+    SavePostActionView,
+    SavedPostsView,
 )
 
 urlpatterns = [
+    path("saved/", SavedPostsView.as_view(), name="saved-posts"),
+    path("posts/<int:post_id>/save/", SavePostActionView.as_view(), name="post-save"),
     path(
         "posts/<int:post_id>/like/",
         LikeActionView.as_view(),
