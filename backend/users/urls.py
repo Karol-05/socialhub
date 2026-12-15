@@ -5,9 +5,11 @@ from .views import (
     PublicUserProfileView,
     UserProfileView,
     UserRegistrationView,
+    UserSearchView,
 )
 
 urlpatterns = [
+    path("search/", UserSearchView.as_view(), name="user-search"),
     path(
         "register/",
         UserRegistrationView.as_view(),
